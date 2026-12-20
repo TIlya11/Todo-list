@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <h1 class="mb-3">Delete task</h1>
+  <p>Are you sure you want to delete: <strong>{{ object.content }}</strong>?</p>
+
+  <form method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">Delete</button>
+    <a href="{% url 'todo:task-list' %}" class="btn btn-secondary">Cancel</a>
+  </form>
+{% endblock %}
